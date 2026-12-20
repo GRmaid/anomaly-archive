@@ -1,0 +1,43 @@
+# Packaging for Windows: an NSIS installer and a single-file portable build.
+# `npm run dist` builds both into dist/; `npm run pack` writes only the unpacked folder.
+appId: org.anomalyarchive.app
+productName: Anomaly Archive
+copyright: Copyright © 2026 Anomaly Archive contributors
+
+directories:
+  output: dist
+  buildResources: resources
+
+# Only the compiled app ships; sources, scripts and the seed build are not part of the asar.
+files:
+  - out/**
+  - package.json
+
+# The bundled catalogue is read from <resources>/seed/index.json (see defaultSeedPath()).
+extraResources:
+  - from: resources/seed
+    to: seed
+
+win:
+  icon: resources/icon.ico
+  executableName: Anomaly Archive
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: portable
+      arch: [x64]
+
+nsis:
+  artifactName: Anomaly-Archive-${version}-setup.${ext}
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: 异常档案馆
+  uninstallDisplayName: 异常档案馆
+  # Keep bookmarks, history and settings on uninstall: they live in %APPDATA%.
+  deleteAppDataOnUninstall: false
+
+portable:
+  artifactName: Anomaly-Archive-${version}-portable.${ext}

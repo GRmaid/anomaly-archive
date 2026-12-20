@@ -1,0 +1,50 @@
+{
+  "name": "anomaly-archive",
+  "productName": "Anomaly Archive",
+  "version": "1.0.0",
+  "description": "异常档案馆 — SCP 基金会 · 被放逐者之图书馆 · 后室 多站聚合阅读器",
+  "main": "./out/main/index.js",
+  "author": "Anomaly Archive contributors",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "start": "electron-vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
+    "test": "node scripts/test-parser.mjs",
+    "test:live": "node scripts/test-parser.mjs --live",
+    "icon": "node scripts/gen-icon.mjs",
+    "seed": "node scripts/build-seed.mjs",
+    "e2e": "node scripts/e2e.mjs",
+    "smoke": "node scripts/smoke-dist.mjs",
+    "pack": "electron-vite build && electron-builder --win --dir",
+    "dist": "electron-vite build && electron-builder --win"
+  },
+  "dependencies": {
+    "lucide-react": "^1.94.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "electron-vite": "^6.0.0",
+    "playwright": "^1.66.1",
+    "sharp": "^0.34.4",
+    "typescript": "~5.9.3",
+    "vite": "^8.4.4"
+  },
+  "allowScripts": {
+    "electron": true,
+    "sharp": true
+  }
+}
